@@ -1,5 +1,5 @@
 :root {
-  --light-background-color: #f4f4f4;
+  --light-background-color: #e4e5e7;
   --dark-background-color: #060316;
   --background-color: light-dark(var(--light-background-color), var(--dark-background-color));
   --post-background-color: light-dark(#ffffff, #171823);

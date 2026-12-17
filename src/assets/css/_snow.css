@@ -1,0 +1,39 @@
+/* Seasonal snowfall, shown in December. A negative z-index keeps it behind all page content, including while Safari scrolls fast (a positive z-index under posts can briefly flash in front of them). */
+snow-fall {
+  --snow-fall-color: rgb(255 255 255 / 0.8);
+  z-index: -1;
+
+  .snow-off & {
+    display: none;
+  }
+}
+
+.snow-toggle {
+  position: fixed;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--post-border-color);
+  border-radius: 50%;
+  background-color: var(--post-background-color);
+  box-shadow: var(--post-shadow);
+  color: var(--main-text-color);
+  font-size: var(--font-size);
+  cursor: pointer;
+
+  &[aria-pressed="false"] {
+    color: var(--footnote-button-color);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  snow-fall,
+  .snow-toggle {
+    display: none;
+  }
+}

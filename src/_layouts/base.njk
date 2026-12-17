@@ -71,7 +71,16 @@
         <script defer src="https://tinylytics.app/js/script.js" data-site="5MB2sUsgaykoyWM5G1fs"></script>
 
         {#- Snowfall #}
+        {%- set currentMonth %}{% currentMonth %}{% endset %}
+        {%- if currentMonth == 12 %}
+        <script>
+            try {
+                if (localStorage.getItem("snow") === "off") document.documentElement.classList.add("snow-off");
+            } catch {}
+        </script>
         <script type="module" src="/js/snow-fall.js"></script>
+        <script type="module" src="/js/snow-toggle.js"></script>
+        {%- endif %}
 
         <link rel="stylesheet" type="text/css" href="/css/style.css">
 
@@ -80,13 +89,14 @@
     <body>
         <a href="#skip" class="visually-hidden">Skip to main content</a>
 
-        {%- set currentMonth %}{% currentMonth %}{% endset %}
         {%- if currentMonth == 12 %}
 
         <!-- Add snow to the page -->
-        <is-land on:media="(prefers-reduced-motion: no-preference)">
-            <snow-fall></snow-fall>
-        </is-land>
+        <snow-fall></snow-fall>
+        <button type="button" class="snow-toggle" aria-pressed="true" title="Toggle snow">
+            <i class="fa-solid fa-snowflake" aria-hidden="true"></i>
+            <span class="visually-hidden">Snow</span>
+        </button>
         {%- endif %}
 
         <header class="main">
